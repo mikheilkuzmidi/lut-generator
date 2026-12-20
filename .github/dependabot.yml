@@ -1,0 +1,15 @@
+# Monthly, grouped minor and patch bumps. Major versions are skipped because
+# they are the ones that can break things; security fixes still arrive separately.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
